@@ -137,7 +137,14 @@ export class UsuarioComponent {
         this.avatarService.setAvatar(objectURL);
       },
       error: (err) => {
-        console.error('Error cargando avatar', err);
+        // 404 es normal si el usuario aún no tiene avatar subido
+        if (err.status === 404) {
+          console.log('Usuario sin avatar configurado (normal)');
+          this.avatarPreview = null;
+          this.avatarService.setAvatar(null);
+        } else {
+          console.error('Error cargando avatar:', err.status, err.statusText);
+        }
       }
     });
   }

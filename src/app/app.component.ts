@@ -683,7 +683,12 @@ export class AppComponent implements OnDestroy, OnInit {
         this.avatarService.setAvatar(objectURL);
       },
       error: (err) => {
-        console.error('Error cargando avatar en app component', err);
+        // 404 es normal si el usuario aún no tiene avatar
+        if (err.status === 404) {
+          console.log('Usuario sin avatar (normal)');
+        } else {
+          console.error('Error cargando avatar:', err.status);
+        }
         this.avatarPreview = null;
         this.avatarService.setAvatar(null);
       }
