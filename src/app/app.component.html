@@ -10,7 +10,7 @@
     [opened]="sidenavOpen"
     (closedStart)="sidenavOpen = false">
     <mat-toolbar color="primary" class="sidenav-toolbar">
-      <img src="assets/images/7dRimV7.png" alt="JanusHub" class="janus" />
+      <img src="assets/images/7dRimV7.png" alt="JanusHub" class="janus" (click)="toggleSidenav()" style="cursor: pointer;" />
     </mat-toolbar>
 
     <mat-nav-list class="scroll-nat-nav-list">
@@ -102,6 +102,15 @@
 
     <!-- Logos -->
     <div class="banner-imatges">
+
+      <img *ngIf="!sidenavOpen"
+       src="assets/images/7dRimV7.png"
+       alt="JanusHub"
+       class="imatge-menu"
+       title="Abrir menu"
+       (click)="toggleSidenav()"
+       style="cursor: pointer;" />
+
       <a href="https://git.intranet.gencat.cat/" target="_blank" rel="noopener noreferrer">
         <img src="assets/images/bknE50v.png" class="imatge-menu" title="Git Intranet Gencat" />
       </a>
