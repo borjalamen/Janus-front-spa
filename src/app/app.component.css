@@ -632,6 +632,11 @@ mat-toolbar.main-toolbar {
   padding-bottom: 100px;
 }
 
+/* Sin padding superior: el menú sticky de la bienvenida queda justo debajo de la barra de frases. */
+.main-content.main-content--flush {
+  padding-top: 0;
+}
+
 mat-sidenav-container {
   height: calc(100vh - 37px);
   overflow: hidden;

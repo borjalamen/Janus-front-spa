@@ -1,134 +1,308 @@
-<div class="menu-content-scroll">
-  <div class="home-page">
-
-    <!-- ── HERO ─────────────────────────────────────────────── -->
-    <div class="home-hero">
-      <div class="hero-content">
-        <div class="hero-badge">
-          <mat-icon>hub</mat-icon>
-          <span>JanusHUB</span>
-        </div>
-        <h1 class="hero-title">{{ 'HOME.TITLE' | translate }}</h1>
-        <p class="hero-intro">{{ 'HOME.INTRO' | translate }}</p>
-      </div>
-      <div class="hero-deco" aria-hidden="true">
-        <mat-icon class="hero-icon-big">rocket_launch</mat-icon>
-      </div>
+<nav class="subnav" [attr.aria-label]="'HOME.LANDING.NAV.ARIA' | translate">
+  <div class="subnav-inner">
+    <div class="navlinks">
+      @for (item of navItems; track item.id) {
+        <a
+          [href]="'#' + item.id"
+          [attr.aria-current]="activeSection() === item.id ? 'true' : null"
+          (click)="onNavClick($event, item.id)"
+          >{{ item.label | translate }}</a
+        >
+      }
     </div>
-
-    <!-- ── FILA: Quiénes somos + Misión ─────────────────────── -->
-    <div class="home-row2">
-      <div class="home-card home-who">
-        <div class="card-header">
-          <mat-icon class="card-icon">groups</mat-icon>
-          <h2 class="card-title">{{ 'HOME.WHO_WE_ARE' | translate }}</h2>
-        </div>
-        <p class="card-text">{{ 'HOME.WHO_WE_ARE_TEXT' | translate }}</p>
-      </div>
-
-      <div class="home-card home-mission">
-        <div class="card-header">
-          <mat-icon class="card-icon">flag</mat-icon>
-          <h2 class="card-title">{{ 'HOME.MISSION' | translate }}</h2>
-        </div>
-        <p class="card-text mission-intro">{{ 'HOME.MISSION_INTRO' | translate }}</p>
-        <div class="mission-pills">
-          <span class="mission-pill"><mat-icon>speed</mat-icon>{{ 'HOME.MISSION_ITEMS.FASTER' | translate }}</span>
-          <span class="mission-pill"><mat-icon>verified</mat-icon>{{ 'HOME.MISSION_ITEMS.QUALITY' | translate }}</span>
-          <span class="mission-pill"><mat-icon>checklist</mat-icon>{{ 'HOME.MISSION_ITEMS.STANDARDIZED' | translate }}</span>
-          <span class="mission-pill"><mat-icon>devices</mat-icon>{{ 'HOME.MISSION_ITEMS.TECH_AGNOSTIC' | translate }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── QUÉ HACEMOS ───────────────────────────────────────── -->
-    <div class="home-card">
-      <div class="card-header">
-        <mat-icon class="card-icon">build</mat-icon>
-        <h2 class="card-title">{{ 'HOME.WHAT_WE_DO' | translate }}</h2>
-      </div>
-      <div class="whatwedo-grid">
-        <div class="whatwedo-item wd-item-devops">
-          <mat-icon class="wd-icon wd-devops">engineering</mat-icon>
-          <strong>{{ 'HOME.WHAT_WE_DO_DEVOPS' | translate }}</strong>
-          <ul>
-            <li>{{ 'HOME.WHAT_WE_DO_DEVOPS_ITEMS.CULTURE' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_DEVOPS_ITEMS.ADVICE' | translate }}</li>
-          </ul>
-        </div>
-        <div class="whatwedo-item wd-item-cicd">
-          <mat-icon class="wd-icon wd-cicd">loop</mat-icon>
-          <strong>{{ 'HOME.WHAT_WE_DO_CICD' | translate }}</strong>
-          <ul>
-            <li>{{ 'HOME.WHAT_WE_DO_CICD_ITEMS.PIPELINES' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_CICD_ITEMS.AUTOMATION' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_CICD_ITEMS.SONARQUBE' | translate }}</li>
-          </ul>
-        </div>
-        <div class="whatwedo-item wd-item-env">
-          <mat-icon class="wd-icon wd-env">cloud</mat-icon>
-          <strong>{{ 'HOME.WHAT_WE_DO_ENVIRONMENTS' | translate }}</strong>
-          <ul>
-            <li>{{ 'HOME.WHAT_WE_DO_ENVIRONMENTS_ITEMS.CLOUD' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_ENVIRONMENTS_ITEMS.ON_PREM' | translate }}</li>
-          </ul>
-        </div>
-        <div class="whatwedo-item wd-item-db">
-          <mat-icon class="wd-icon wd-db">storage</mat-icon>
-          <strong>{{ 'HOME.WHAT_WE_DO_DATABASES' | translate }}</strong>
-          <ul>
-            <li>{{ 'HOME.WHAT_WE_DO_DATABASES_ITEMS.SQL' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_DATABASES_ITEMS.NOSQL' | translate }}</li>
-          </ul>
-        </div>
-        <div class="whatwedo-item wd-item-gov">
-          <mat-icon class="wd-icon wd-gov">school</mat-icon>
-          <strong>{{ 'HOME.WHAT_WE_DO_GOVERNANCE' | translate }}</strong>
-          <ul>
-            <li>{{ 'HOME.WHAT_WE_DO_GOVERNANCE_ITEMS.TEMPLATES' | translate }}</li>
-            <li>{{ 'HOME.WHAT_WE_DO_GOVERNANCE_ITEMS.TRAINING' | translate }}</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- ── CONTACTO ──────────────────────────────────────────── -->
-    <div class="home-card">
-      <div class="card-header">
-        <mat-icon class="card-icon">email</mat-icon>
-        <h2 class="card-title">{{ 'HOME.CONTACT' | translate }}</h2>
-      </div>
-      <div class="contact-grid">
-        <a class="contact-card" href="mailto:rgallegoga@minsait.com">
-          <div class="contact-avatar ca-1">RG</div>
-          <div class="contact-info">
-            <span class="contact-name">{{ 'HOME.CONTACT_LIST.RAUL' | translate }}</span>
-            <span class="contact-email">rgallegoga@minsait.com</span>
-          </div>
-        </a>
-        <a class="contact-card" href="mailto:rplante@minsait.com">
-          <div class="contact-avatar ca-2">RP</div>
-          <div class="contact-info">
-            <span class="contact-name">{{ 'HOME.CONTACT_LIST.RUBEN' | translate }}</span>
-            <span class="contact-email">rplante@minsait.com</span>
-          </div>
-        </a>
-        <a class="contact-card" href="mailto:fsgil@minsait.com">
-          <div class="contact-avatar ca-3">FS</div>
-          <div class="contact-info">
-            <span class="contact-name">{{ 'HOME.CONTACT_LIST.FERNANDO' | translate }}</span>
-            <span class="contact-email">fsgil@minsait.com</span>
-          </div>
-        </a>
-        <a class="contact-card" href="mailto:blara@eservicios.indra.es">
-          <div class="contact-avatar ca-4">BL</div>
-          <div class="contact-info">
-            <span class="contact-name">{{ 'HOME.CONTACT_LIST.BORJA' | translate }}</span>
-            <span class="contact-email">blara@eservicios.indra.es</span>
-          </div>
-        </a>
-      </div>
-    </div>
-
+    <button class="btn btn-ghost btn-sm" type="button" (click)="toggleAll()">
+      <mat-icon>{{ allOpen() ? 'unfold_less' : 'unfold_more' }}</mat-icon>
+      <span>{{ (allOpen() ? 'HOME.LANDING.NAV.COLLAPSE' : 'HOME.LANDING.NAV.EXPAND') | translate }}</span>
+    </button>
   </div>
+</nav>
+
+<div class="home-page">
+
+  <!-- ===== BIENVENIDA ===== -->
+  <section class="hero-card reveal" id="top" aria-labelledby="t-bienvenida">
+    <span class="blob blob-a" aria-hidden="true"></span>
+    <span class="blob blob-b" aria-hidden="true"></span>
+    <div class="hero-copy">
+      <span class="hero-badge"><mat-icon>hub</mat-icon>JANUSHUB</span>
+      <h1 id="t-bienvenida">{{ 'HOME.TITLE' | translate }}</h1>
+      <p class="lead">{{ 'HOME.LANDING.HERO.LEAD' | translate }}</p>
+      <div class="cta-row">
+        <button class="btn btn-primary" type="button" (click)="scrollTo('proceso')">
+          <mat-icon>play_circle</mat-icon>{{ 'HOME.LANDING.HERO.CTA_PROCESS' | translate }}
+        </button>
+        <button class="btn btn-ghost" type="button" (click)="scrollTo('contacto')">
+          <mat-icon>mail</mat-icon>{{ 'HOME.LANDING.HERO.CTA_CONTACT' | translate }}
+        </button>
+      </div>
+      <div class="motif" aria-hidden="true">
+        <span><mat-icon>history</mat-icon>{{ 'HOME.LANDING.HERO.PAST' | translate }}</span>
+        <span class="motif-line"></span>
+        <span><mat-icon>rocket_launch</mat-icon>{{ 'HOME.LANDING.HERO.FUTURE' | translate }}</span>
+      </div>
+      <details class="fold">
+        <summary>{{ 'HOME.LANDING.HERO.HISTORY' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+        <div class="fold-body"><p>{{ 'HOME.INTRO' | translate }}</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== NOSOTROS ===== -->
+  <section id="nosotros" class="section" aria-labelledby="t-nosotros">
+    <header class="section-head reveal">
+      <span class="kicker">{{ 'HOME.LANDING.SECTIONS.NOSOTROS.KICKER' | translate }}</span>
+      <h2 id="t-nosotros">{{ 'HOME.LANDING.SECTIONS.NOSOTROS.TITLE' | translate }}</h2>
+      <p>{{ 'HOME.LANDING.SECTIONS.NOSOTROS.LEAD' | translate }}</p>
+    </header>
+
+    <div class="duo">
+      <article class="card reveal">
+        <div class="card-head">
+          <span class="ico-badge amber"><mat-icon>groups</mat-icon></span>
+          <h3>{{ 'HOME.WHO_WE_ARE' | translate }}</h3>
+        </div>
+        <div class="chips">
+          @for (chip of aboutChips; track chip.label) {
+            <span class="chip"><mat-icon>{{ chip.icon }}</mat-icon>{{ chip.label | translate }}</span>
+          }
+        </div>
+        <details class="fold">
+          <summary>{{ 'HOME.LANDING.ABOUT.FULL' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+          <div class="fold-body"><p>{{ 'HOME.WHO_WE_ARE_TEXT' | translate }}</p></div>
+        </details>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <span class="ico-badge green"><mat-icon>flag</mat-icon></span>
+          <h3>{{ 'HOME.MISSION' | translate }}</h3>
+        </div>
+        <p class="mission-intro">{{ 'HOME.MISSION_INTRO' | translate }}</p>
+        <div class="mission-tiles">
+          @for (tile of missionTiles; track tile.label) {
+            <div class="mtile"><mat-icon>{{ tile.icon }}</mat-icon>{{ tile.label | translate }}</div>
+          }
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== QUÉ HACEMOS ===== -->
+  <section id="servicios" class="section" aria-labelledby="t-servicios">
+    <header class="section-head reveal">
+      <span class="kicker">{{ 'HOME.LANDING.SECTIONS.SERVICIOS.KICKER' | translate }}</span>
+      <h2 id="t-servicios">{{ 'HOME.WHAT_WE_DO' | translate }}</h2>
+      <p>{{ 'HOME.LANDING.SECTIONS.SERVICIOS.LEAD' | translate }}</p>
+    </header>
+
+    <div class="grid-3">
+      @for (service of services; track service.title) {
+        <article class="card svc reveal" [style.--c]="service.color">
+          <span class="ico-badge"><mat-icon>{{ service.icon }}</mat-icon></span>
+          <h3>{{ service.title | translate }}</h3>
+          <p>{{ service.desc | translate }}</p>
+          <details class="fold">
+            <summary>{{ 'HOME.LANDING.DETAIL' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+            <div class="fold-body">
+              <ul class="bullets">
+                @for (bullet of service.bullets; track bullet) {
+                  <li>{{ bullet | translate }}</li>
+                }
+              </ul>
+            </div>
+          </details>
+        </article>
+      }
+    </div>
+    <p class="note reveal"><mat-icon>info</mat-icon>{{ 'HOME.LANDING.SERVICES.NOTE' | translate }}</p>
+
+    <h3 class="sub-title reveal">{{ 'HOME.LANDING.MODEL.TITLE' | translate }}</h3>
+    <p class="sub-lead reveal">{{ 'HOME.LANDING.MODEL.LEAD' | translate }}</p>
+
+    <div class="hub reveal">
+      <div class="hub-col left">
+        @for (node of modelLeft; track node.title) {
+          <article class="card node">
+            <div class="card-head">
+              <span class="ico-badge sm {{ node.cls }}"><mat-icon>{{ node.icon }}</mat-icon></span>
+              <h3>{{ node.title | translate }}</h3>
+            </div>
+            <p>{{ node.desc | translate }}</p>
+            <details class="fold">
+              <summary>{{ 'HOME.LANDING.DETAIL' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+              <div class="fold-body"><p>{{ node.detail | translate }}</p></div>
+            </details>
+          </article>
+        }
+      </div>
+
+      <article class="card hub-center">
+        <div class="hub-core"><mat-icon>hub</mat-icon></div>
+        <h3>{{ 'HOME.LANDING.MODEL.CENTER_TITLE' | translate }}</h3>
+        <p>{{ 'HOME.LANDING.MODEL.CENTER_DESC' | translate }}</p>
+        <div class="chips">
+          <span class="chip"><mat-icon>place</mat-icon>{{ 'HOME.LANDING.MODEL.LOT' | translate }}</span>
+          <span class="chip"><mat-icon>handshake</mat-icon>{{ 'HOME.LANDING.MODEL.OTHER_LOTS' | translate }}</span>
+        </div>
+      </article>
+
+      <div class="hub-col right">
+        @for (node of modelRight; track node.title) {
+          <article class="card node">
+            <div class="card-head">
+              <span class="ico-badge sm {{ node.cls }}"><mat-icon>{{ node.icon }}</mat-icon></span>
+              <h3>{{ node.title | translate }}</h3>
+            </div>
+            <p>{{ node.desc | translate }}</p>
+            <details class="fold">
+              <summary>{{ 'HOME.LANDING.DETAIL' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+              <div class="fold-body"><p>{{ node.detail | translate }}</p></div>
+            </details>
+          </article>
+        }
+      </div>
+    </div>
+    <p class="note reveal"><mat-icon>place</mat-icon>{{ 'HOME.LANDING.MODEL.NOTE' | translate }}</p>
+  </section>
+
+  <!-- ===== PROCESO ===== -->
+  <section id="proceso" class="section" aria-labelledby="t-proceso">
+    <header class="section-head reveal">
+      <span class="kicker">{{ 'HOME.LANDING.SECTIONS.PROCESO.KICKER' | translate }}</span>
+      <h2 id="t-proceso">{{ 'HOME.LANDING.SECTIONS.PROCESO.TITLE' | translate }}</h2>
+      <p>{{ 'HOME.LANDING.SECTIONS.PROCESO.LEAD' | translate }}</p>
+    </header>
+
+    <div class="flow reveal">
+      <div class="stepper" role="tablist" [attr.aria-label]="'HOME.LANDING.SECTIONS.PROCESO.TITLE' | translate">
+        <span class="stepper-progress" aria-hidden="true" [style.width]="progress()"></span>
+        @for (step of steps; track step.name; let i = $index) {
+          <button
+            class="step"
+            type="button"
+            role="tab"
+            [id]="'tab-' + i"
+            [attr.aria-controls]="activeStep() === i ? 'panel-' + i : null"
+            [attr.aria-selected]="activeStep() === i"
+            [attr.tabindex]="activeStep() === i ? 0 : -1"
+            (click)="selectStep(i)"
+            (keydown)="onStepKey($event, i)">
+            <span class="step-dot"><mat-icon>{{ step.icon }}</mat-icon></span>
+            <span class="step-name">{{ step.name | translate }}</span>
+            <span class="step-sub">{{ step.sub | translate }}</span>
+          </button>
+        }
+      </div>
+
+      @let current = steps[activeStep()];
+      <div class="step-panel" role="tabpanel" [id]="'panel-' + activeStep()" [attr.aria-labelledby]="'tab-' + activeStep()">
+        <div>
+          <span class="kicker">{{ 'HOME.LANDING.PROCESS.PHASE' | translate: { n: activeStep() + 1 } }}</span>
+          <h3>{{ current.name | translate }}</h3>
+          <p>{{ current.desc | translate }}</p>
+        </div>
+        <ul class="bullets">
+          @for (bullet of current.bullets; track bullet) {
+            <li [innerHTML]="bullet | translate"></li>
+          }
+        </ul>
+      </div>
+
+      <div class="callout">
+        <mat-icon>emergency</mat-icon>
+        <p><strong>{{ 'HOME.LANDING.PROCESS.CALLOUT_LABEL' | translate }}</strong> {{ 'HOME.LANDING.PROCESS.CALLOUT_TEXT' | translate }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JANUSHUB ===== -->
+  <section id="janushub" class="section" aria-labelledby="t-janushub">
+    <header class="section-head reveal">
+      <span class="kicker">{{ 'HOME.LANDING.SECTIONS.JANUSHUB.KICKER' | translate }}</span>
+      <h2 id="t-janushub">{{ 'HOME.LANDING.SECTIONS.JANUSHUB.TITLE' | translate }}</h2>
+      <p>{{ 'HOME.LANDING.SECTIONS.JANUSHUB.LEAD' | translate }}</p>
+    </header>
+
+    <div class="search-banner reveal">
+      <mat-icon>search</mat-icon>
+      <span>{{ 'HOME.LANDING.JANUSHUB.SEARCH' | translate }}</span>
+      @for (chip of searchChips; track chip) {
+        <span class="chip">{{ chip | translate }}</span>
+      }
+    </div>
+
+    <div class="grid-3">
+      @for (card of janusCards; track card.title) {
+        <article class="card reveal">
+          <span class="ico-badge {{ card.cls }}"><mat-icon>{{ card.icon }}</mat-icon></span>
+          <h3>{{ card.title | translate }}</h3>
+          <p>{{ card.desc | translate }}</p>
+          <details class="fold">
+            <summary>{{ 'HOME.LANDING.DETAIL' | translate }}<mat-icon class="chev">expand_more</mat-icon></summary>
+            <div class="fold-body">
+              <ul class="bullets">
+                @for (bullet of card.bullets; track bullet) {
+                  <li>{{ bullet | translate }}</li>
+                }
+              </ul>
+            </div>
+          </details>
+        </article>
+      }
+    </div>
+    <p class="note reveal"><mat-icon>link</mat-icon>{{ 'HOME.LANDING.JANUSHUB.NOTE' | translate }}</p>
+  </section>
+
+  <!-- ===== GOBIERNO ===== -->
+  <section id="gobierno" class="section" aria-labelledby="t-gobierno">
+    <div class="gov reveal">
+      <header class="section-head">
+        <span class="kicker">{{ 'HOME.LANDING.SECTIONS.GOBIERNO.KICKER' | translate }}</span>
+        <h2 id="t-gobierno">{{ 'HOME.LANDING.SECTIONS.GOBIERNO.TITLE' | translate }}</h2>
+        <p>{{ 'HOME.LANDING.SECTIONS.GOBIERNO.LEAD' | translate }}</p>
+      </header>
+
+      <div class="gov-cols">
+        @for (column of governance; track column.title) {
+          <div class="gcol">
+            <h3><span class="ico-badge sm {{ column.cls }}"><mat-icon>{{ column.icon }}</mat-icon></span>{{ column.title | translate }}</h3>
+            <ul class="bullets">
+              @for (bullet of column.bullets; track bullet) {
+                <li>{{ bullet | translate }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+
+      <blockquote class="quote">{{ 'HOME.LANDING.GOVERNANCE.QUOTE' | translate }}</blockquote>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section id="contacto" class="section" aria-labelledby="t-contacto">
+    <header class="section-head reveal">
+      <span class="kicker">{{ 'HOME.LANDING.SECTIONS.CONTACTO.KICKER' | translate }}</span>
+      <h2 id="t-contacto">{{ 'HOME.LANDING.SECTIONS.CONTACTO.TITLE' | translate }}</h2>
+      <p>{{ 'HOME.LANDING.SECTIONS.CONTACTO.LEAD' | translate }}</p>
+    </header>
+
+    <div class="contacts">
+      @for (contact of contacts; track contact.email) {
+        <a class="contact reveal" [href]="'mailto:' + contact.email">
+          <span class="avatar sm {{ contact.avatar }}">{{ contact.initials }}</span>
+          <span>
+            <strong>{{ contact.name | translate }}</strong>
+            <small>{{ contact.email }}</small>
+          </span>
+        </a>
+      }
+    </div>
+
+    <div class="cta-row center reveal">
+      <a class="btn btn-primary" routerLink="/unete"><mat-icon>person_add</mat-icon>{{ 'HOME.LANDING.CONTACT.JOIN' | translate }}</a>
+      <a class="btn btn-ghost" routerLink="/peticion"><mat-icon>send</mat-icon>{{ 'HOME.LANDING.CONTACT.REQUEST' | translate }}</a>
+    </div>
+  </section>
+
 </div>

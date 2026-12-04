@@ -263,7 +263,7 @@
     </div>
 
     <!-- CONTENIDO INTERIOR -->
-    <div class="main-content menu-content-scroll">
+    <div class="main-content menu-content-scroll" [class.main-content--flush]="isRouteActive('/home')">
       <router-outlet></router-outlet>
     </div>
 
