@@ -14,7 +14,7 @@ export class AiService {
   /**
    * Envía la pregunta del usuario al backend.
    * El system prompt con toda la documentación de JanusHub
-   * se inyecta en el backend (OpenAiService / Groq).
+   * se inyecta en el backend (OpenAiService; proveedor configurable: Groq, modelo local o remoto).
    */
   query(text: string, username?: string, role?: string): Observable<{ answer: string, actionResult?: string }> {
     // X-No-Spinner evita que el interceptor bloquee la UI con el overlay de carga
