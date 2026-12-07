@@ -91,9 +91,11 @@ export class AppComponent implements OnDestroy, OnInit {
   public menuGroups = MENU_GROUPS;
   public expandedGroups: { [id: string]: boolean } = {};
 
-  aiMessages: { from: 'user' | 'ai' | 'action', text: string }[] = [];
+  aiMessages: { from: 'user' | 'ai' | 'action' | 'notice', text: string }[] = [];
   userInput = '';
   aiLoading = false;
+  private aiSubscription: Subscription | null = null;
+  private aiRequestId: string | null = null;
   aiMuted = false;
   private greeted = false;
   attachedFile: { name: string, content: string } | null = null;
@@ -373,9 +375,11 @@ export class AppComponent implements OnDestroy, OnInit {
     this.aiLoading = true;
     setTimeout(() => this.scrollMessagesToBottom(), 10);
 
-    this.ai.query(question, this.username, this.rol).subscribe({
+    const requestId = this.newAiRequestId();
+    this.aiRequestId = requestId;
+    this.aiSubscription = this.ai.query(question, this.username, this.rol, requestId).subscribe({
       next: res => {
-        this.aiLoading = false;
+        this.endAiRequest();
         const answer = res?.answer ?? 'No hay respuesta';
         this.aiMessages.push({ from: 'ai', text: answer });
         if (res?.actionResult) {
@@ -408,12 +412,36 @@ export class AppComponent implements OnDestroy, OnInit {
         this.speak(answer);
       },
       error: err => {
-        this.aiLoading = false;
+        this.endAiRequest();
         const msg = this.translate.instant('CLIP.ERROR_QUERY');
         this.aiMessages.push({ from: 'ai', text: msg });
         console.error(err);
       }
     });
+  }
+
+  /** Cancela la petición en curso: deja de esperar la respuesta y pide al backend que detenga la generación. */
+  cancelAiRequest() {
+    const requestId = this.aiRequestId;
+    if (!requestId) return;
+    this.aiSubscription?.unsubscribe();
+    this.endAiRequest();
+    this.aiMessages.push({ from: 'notice', text: this.translate.instant('CLIP.CANCELLED') });
+    setTimeout(() => this.scrollMessagesToBottom(), 10);
+    this.ai.cancel(requestId).subscribe({ error: err => console.error(err) });
+  }
+
+  private endAiRequest() {
+    this.aiLoading = false;
+    this.aiSubscription = null;
+    this.aiRequestId = null;
+  }
+
+  /** randomUUID solo existe en contextos seguros (https o localhost); en http se usa un identificador simple. */
+  private newAiRequestId(): string {
+    return typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   }
 
   onEnter(ev: Event) {

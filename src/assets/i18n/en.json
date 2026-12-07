@@ -1144,13 +1144,15 @@
   "CLIP": {
     "HELLO": "Hi, I'm your IAnusHub assistant — how can I help you?",
     "SEND": "Send",
+    "CANCEL": "Cancel",
     "SPEAK": "Speak",
     "MUTE": "Mute voice",
     "UNMUTE": "Unmute voice",
     "PLACEHOLDER": "Type your question...",
     "USER": "You:",
     "AI": "IAnusHub:",
-    "ERROR_QUERY": "Error querying AI"
+    "ERROR_QUERY": "Error querying AI",
+    "CANCELLED": "Request cancelled."
   },
   "SPINNER": {
     "LOADING": "Loading..."

@@ -1046,6 +1046,14 @@ mat-nav-list a[routerLink="/descargables"] {
 .message.action .msg-text {
   color: #b2ffd8;
 }
+.message.notice {
+  align-self: center;
+  background: none;
+  box-shadow: none;
+  padding: 2px 12px;
+  font-style: italic;
+  color: #ff8a80;
+}
 .message .msg-from{font-size:0.78rem;color:#ffeaa7;margin-bottom:6px}
 .message .msg-text{
   white-space: pre-wrap;
@@ -1257,6 +1265,23 @@ mat-nav-list a[routerLink="/descargables"] {
   outline: 2px solid #FBC02D;
   outline-offset: 2px;
   box-shadow: 0 0 0 4px rgba(251, 192, 45, 0.25);
+}
+
+/* ── Botón Cancelar: sustituye a Enviar mientras la IA responde ── */
+.clip-btn-cancel {
+  background: transparent;
+  color: #ff8a80;
+  border: 2px solid #e53935;
+}
+.clip-btn-cancel:hover {
+  background: rgba(229, 57, 53, 0.2);
+  border-color: #ff8a80;
+  transform: translateY(-2px);
+}
+.clip-btn-cancel:focus-visible {
+  outline: 2px solid #ff8a80;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(229, 57, 53, 0.25);
 }
 
 /* ── Botón Hablar: contorno (acción secundaria) ── */

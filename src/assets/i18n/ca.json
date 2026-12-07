@@ -1127,13 +1127,15 @@
   "CLIP": {
     "HELLO": "Hola, sóc el teu assistent IAnusHub, en què et puc ajudar?",
     "SEND": "Enviar",
+    "CANCEL": "Cancel·lar",
     "SPEAK": "Parlar",
     "MUTE": "Silenciar veu",
     "UNMUTE": "Activar veu",
     "PLACEHOLDER": "Escriu la teva pregunta...",
     "USER": "Tu:",
     "AI": "IAnusHub:",
-    "ERROR_QUERY": "Error consultant la IA"
+    "ERROR_QUERY": "Error consultant la IA",
+    "CANCELLED": "Petició cancel·lada."
   },
   "SPINNER": {
     "LOADING": "Carregant..."
