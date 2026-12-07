@@ -232,11 +232,3 @@
     </div>
   </div>
 </div>
-
-<!-- ── POPUP PREVIEW IMATGE ── -->
-<div class="image-popup-backdrop" *ngIf="imagePreviewPopupOpen && imagePreviewUrl" (click)="closeImagePreview()" (keydown.escape)="closeImagePreview()">
-  <div class="image-popup-container" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
-    <button class="image-popup-close-btn" (click)="closeImagePreview()">✕</button>
-    <img [src]="imagePreviewUrl" [attr.alt]="previewCaption || 'Previa del archivo'" class="image-popup-img" />
-  </div>
-</div>

@@ -7,6 +7,8 @@ import { BuscadorComponent } from '../buscador/buscador';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialog } from '@angular/material/dialog';
+import { openImageLightbox } from '../image-lightbox/image-lightbox';
 import { TranslateModule } from '@ngx-translate/core';
 import { environment } from '../../environments/environment';
 import { LocalStorageService } from '../local-storage.service';
@@ -110,8 +112,6 @@ export class BitacoraComponent implements OnInit {
   loadingFileId: string | null = null; // Ej: "create-0", "inline-1"
 
   // Image popup (enlarge)
-  showImagePopup = false;
-  imagePopupUrl = '';
 
   // Steps expandidos en listado
   expandedSteps: Set<string> = new Set();
@@ -130,7 +130,8 @@ export class BitacoraComponent implements OnInit {
   constructor(
     private http: HttpClient,
     private storage: LocalStorageService,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -220,13 +221,7 @@ export class BitacoraComponent implements OnInit {
 
   // ===== IMAGE POPUP =====
   openImagePopup(url: string): void {
-    this.imagePopupUrl = url;
-    this.showImagePopup = true;
-  }
-
-  closeImagePopup(): void {
-    this.showImagePopup = false;
-    this.imagePopupUrl = '';
+    openImageLightbox(this.dialog, { src: url, alt: 'Imagen ampliada' });
   }
 
   // ===== DRAFT: guardar formulari =====

@@ -662,20 +662,3 @@
     </div>
   </div>
 </div>
-
-<!-- Popup imagen grande -->
-<div
-  class="image-popup-backdrop"
-  *ngIf="showImagePopup"
-  (click)="closeImagePopup()">
-  <div class="image-popup-container" (click)="$event.stopPropagation()">
-    <button class="image-popup-close-btn" (click)="closeImagePopup()" title="Cerrar">
-      ✕
-    </button>
-    <img
-      *ngIf="imagePopupUrl"
-      [src]="imagePopupUrl"
-      alt="Imagen ampliada"
-      class="image-popup-img" />
-  </div>
-</div>

@@ -2,6 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
+import { openImageLightbox } from '../image-lightbox/image-lightbox';
 import { TranslateModule } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { BuscadorComponent } from '../buscador/buscador';
@@ -35,8 +37,6 @@ export class ProcedimientosComponent implements OnInit, OnDestroy {
   // Modals i Estats de Vista
   mostrarPopupDelete = false;
   procAEliminar: Procedure | null = null;
-  showImagePopup = false;
-  imagePopupUrl: string | null = null;
   
   // Multi-tab: lista de pestañas abiertas
   openProcTabs: { proc: Procedure; stepIndex: number; slideDir: 'left' | 'right' }[] = [];
@@ -69,7 +69,8 @@ export class ProcedimientosComponent implements OnInit, OnDestroy {
     private proceduresService: ProceduresService,
     private authService: AuthService,
     private storage: LocalStorageService,
-    private agentRefresh: AgentRefreshService
+    private agentRefresh: AgentRefreshService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit(): void {
@@ -282,11 +283,8 @@ export class ProcedimientosComponent implements OnInit, OnDestroy {
   onClickFileIcon(fileInput: HTMLInputElement): void { fileInput.click(); }
 
   openImagePopup(url: string): void {
-    this.imagePopupUrl = url;
-    this.showImagePopup = true;
+    openImageLightbox(this.dialog, { src: url, alt: 'Imatge step gran', closeTitle: 'Tancar' });
   }
-
-  closeImagePopup(): void { this.showImagePopup = false; }
 
   // ===== CARRUSEL / VISTA DETALL =====
 

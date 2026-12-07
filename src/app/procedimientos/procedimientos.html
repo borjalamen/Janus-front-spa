@@ -480,25 +480,6 @@
   </div>
 </div>
 
-<!-- Popup imatge gran -->
-<div
-  class="image-popup-backdrop"
-  *ngIf="showImagePopup"
-  (click)="closeImagePopup()">
-
-  <div class="image-popup-container" (click)="$event.stopPropagation()">
-    <button class="image-popup-close-btn" (click)="closeImagePopup()" title="Tancar">
-      ✕
-    </button>
-
-    <img
-      *ngIf="imagePopupUrl"
-      [src]="imagePopupUrl"
-      alt="Imatge step gran"
-      class="image-popup-img" />
-  </div>
-</div>
-
 <!-- Toast notification -->
 <div class="app-toast" *ngIf="toastMsg" [class.toast-err]="!toastOk">{{ toastMsg }}</div>
 

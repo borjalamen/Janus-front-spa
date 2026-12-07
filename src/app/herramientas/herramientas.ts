@@ -1,6 +1,8 @@
 ﻿import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
+import { openImageLightbox } from '../image-lightbox/image-lightbox';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
@@ -304,22 +306,6 @@ const STORAGE_DRAFT_KEY = 'tools_draft_v1';
             <button class="btn-emoji cancel" (click)="cancelDelete()" [title]="'HERRAMIENTAS.CONFIRM_CANCEL' | translate">✗</button>
             <button class="btn-emoji confirm" (click)="confirmDelete()" [title]="'HERRAMIENTAS.CONFIRM_OK' | translate">✓</button>
           </div>
-        </div>
-      </div>
-
-      <div
-        class="image-popup-backdrop"
-        *ngIf="showImagePopup"
-        (click)="closeImagePopup()">
-        <div class="image-popup-container" (click)="$event.stopPropagation()">
-          <button class="image-popup-close-btn" (click)="closeImagePopup()" [title]="'HERRAMIENTAS.CLOSE' | translate">
-            ✕
-          </button>
-          <img
-            *ngIf="imagePopupUrl"
-            [src]="imagePopupUrl"
-            [alt]="'HERRAMIENTAS.IMAGE_ENLARGED' | translate"
-            class="image-popup-img" />
         </div>
       </div>
     </div>
@@ -1385,56 +1371,6 @@ const STORAGE_DRAFT_KEY = 'tools_draft_v1';
       line-height: 1.6;
     }
 
-    .image-popup-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 2000;
-    }
-
-    .image-popup-container {
-      position: relative;
-      max-width: 90vw;
-      max-height: 90vh;
-      background: #111;
-      border-radius: 8px;
-      padding: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .image-popup-img {
-      max-width: 100%;
-      max-height: 85vh;
-      object-fit: contain;
-      border-radius: 4px;
-    }
-
-    .image-popup-close-btn {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      border: none;
-      background: rgba(0, 0, 0, 0.6);
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-size: 16px;
-      line-height: 30px;
-      text-align: center;
-      transition: background 0.2s;
-    }
-
-    .image-popup-close-btn:hover {
-      background: rgba(200, 0, 0, 0.7);
-    }
-
     .pagination-bar {
       display: flex;
       align-items: center;
@@ -1512,9 +1448,6 @@ export class HerramientasComponent implements OnInit, OnDestroy {
 
   confirmAction: { id: string; name: string } | null = null;
 
-  showImagePopup = false;
-  imagePopupUrl = '';
-
   paginaActualTools = 1;
   readonly toolsPorPagina = 10;
 
@@ -1524,7 +1457,8 @@ export class HerramientasComponent implements OnInit, OnDestroy {
     private localStorage: LocalStorageService,
     private herramientasService: HerramientasService,
     private translate: TranslateService,
-    private agentRefresh: AgentRefreshService
+    private agentRefresh: AgentRefreshService,
+    private dialog: MatDialog
   ) {}
 
   ngOnInit() {
@@ -1774,13 +1708,11 @@ export class HerramientasComponent implements OnInit, OnDestroy {
   }
 
   openImagePopup(url: string): void {
-    this.imagePopupUrl = url;
-    this.showImagePopup = true;
-  }
-
-  closeImagePopup(): void {
-    this.showImagePopup = false;
-    this.imagePopupUrl = '';
+    openImageLightbox(this.dialog, {
+      src: url,
+      alt: this.translate.instant('HERRAMIENTAS.IMAGE_ENLARGED'),
+      closeTitle: this.translate.instant('HERRAMIENTAS.CLOSE'),
+    });
   }
 
   isImageAttachment(file: ToolAttachment): boolean {

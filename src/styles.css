@@ -288,3 +288,14 @@ input[type="number"] {
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
+
+/* Visor de imagen ampliada (MatDialog): va en el overlay del body, por encima del menú lateral */
+.image-lightbox-backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.image-lightbox-panel .mdc-dialog__surface {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}

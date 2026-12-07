@@ -3,6 +3,8 @@ import { CommonModule } from "@angular/common";
 import { FormsModule } from "@angular/forms";
 import { MatIconModule } from "@angular/material/icon";
 import { MatButtonModule } from "@angular/material/button";
+import { MatDialog } from "@angular/material/dialog";
+import { openImageLightbox } from "../image-lightbox/image-lightbox";
 import { TranslateModule } from "@ngx-translate/core";
 import { forkJoin, of } from "rxjs";
 import { catchError, map } from "rxjs/operators";
@@ -75,11 +77,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   deleteDocPopupOpen = false;
   docToDelete: FlatDoc | null = null;
 
-  // Image preview
-  imagePreviewPopupOpen = false;
-  imagePreviewUrl: string | null = null;
-  previewCaption = "";
-
   toastMsg = "";
   toastOk = true;
   private toastTimeout: any;
@@ -89,6 +86,7 @@ export class DocumentsComponent implements OnInit, OnDestroy {
     private readonly projectService: ProjectService,
     private readonly storage: LocalStorageService,
     public authService: AuthService,
+    private readonly dialog: MatDialog,
   ) {}
 
   get canManageDocuments(): boolean {
@@ -100,7 +98,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.releaseImagePreviewUrl();
     if (this.toastTimeout) clearTimeout(this.toastTimeout);
   }
 
@@ -316,10 +313,9 @@ export class DocumentsComponent implements OnInit, OnDestroy {
       next: (blob: Blob) => {
         const mime = blob.type || this.guessMimeFromName(doc.fileName);
         if (mime.startsWith("image/")) {
-          this.releaseImagePreviewUrl();
-          this.imagePreviewUrl = URL.createObjectURL(blob);
-          this.previewCaption = doc.fileName;
-          this.imagePreviewPopupOpen = true;
+          const imageUrl = URL.createObjectURL(blob);
+          openImageLightbox(this.dialog, { src: imageUrl, alt: doc.fileName })
+            .afterClosed().subscribe(() => URL.revokeObjectURL(imageUrl));
           return;
         }
         const url = URL.createObjectURL(blob);
@@ -364,16 +360,6 @@ export class DocumentsComponent implements OnInit, OnDestroy {
       next: () => { this.showToast("Documento eliminado correctamente"); this.cancelDeleteDocument(); this.loadProjects(); },
       error: () => this.showToast("Error al eliminar el documento", false),
     });
-  }
-
-  closeImagePreview(): void {
-    this.imagePreviewPopupOpen = false;
-    this.previewCaption = "";
-    this.releaseImagePreviewUrl();
-  }
-
-  private releaseImagePreviewUrl(): void {
-    if (this.imagePreviewUrl) { URL.revokeObjectURL(this.imagePreviewUrl); this.imagePreviewUrl = null; }
   }
 
   private guessMimeFromName(name: string): string {
