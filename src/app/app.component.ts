@@ -9,7 +9,7 @@ import { MatExpansionModule } from '@angular/material/expansion';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
-import { Router, RouterLink, RouterLinkWithHref, RouterOutlet } from '@angular/router';
+import { NavigationStart, Router, RouterLink, RouterLinkWithHref, RouterOutlet } from '@angular/router';
 import { MatListModule } from '@angular/material/list';
 
 import { HttpClient } from '@angular/common/http';
@@ -83,6 +83,7 @@ export class AppComponent implements OnDestroy, OnInit {
   private versionSubscription?: Subscription;
   private avatarSub?: Subscription;
   private notifSub?: Subscription;
+  private routerSub?: Subscription;
 
   // ── Notificaciones push ──
   notifPanelOpen = false;
@@ -236,6 +237,11 @@ export class AppComponent implements OnDestroy, OnInit {
       if (v) this.appVersion = v;
     });
 
+    // El desplegable del usuario se cierra en cualquier navegación (menú lateral, botón atrás, etc.)
+    this.routerSub = this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) this.userMenuOpen = false;
+    });
+
     // Suscripción a notificaciones push
     this.notifSub = this.notificationService.notifications$.subscribe(notifs => {
       this.notifications = notifs;
@@ -296,6 +302,7 @@ export class AppComponent implements OnDestroy, OnInit {
     this.versionSubscription?.unsubscribe();
     this.avatarSub?.unsubscribe();
     this.notifSub?.unsubscribe();
+    this.routerSub?.unsubscribe();
     this.notificationService.disconnect();
     if (this.quoteTimer) clearTimeout(this.quoteTimer);
   }
@@ -573,6 +580,14 @@ export class AppComponent implements OnDestroy, OnInit {
       const bellContainer = document.querySelector('.notif-bell-container');
       if (bellContainer && !bellContainer.contains(target)) {
         this.notifPanelOpen = false;
+      }
+    }
+
+    // Cerrar el desplegable del usuario si se hace clic fuera
+    if (this.userMenuOpen) {
+      const userContainer = document.querySelector('.user-dropdown-container');
+      if (userContainer && !userContainer.contains(target)) {
+        this.userMenuOpen = false;
       }
     }
 
