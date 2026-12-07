@@ -31,6 +31,32 @@ mat-sidenav { box-sizing: border-box; min-height: 0; height: 100vh; }
   margin-bottom: 6px;
 }
 
+.sidenav-reopen-tab {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 64px;
+  padding: 0;
+  border: 2px solid #1e84a3;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  background: #16181c;
+  color: #1e84a3;
+  box-shadow: 2px 0 10px #1e84a3;
+  cursor: pointer;
+}
+.sidenav-reopen-tab:hover,
+.sidenav-reopen-tab:focus-visible {
+  background: #1e84a3;
+  color: #16181c;
+}
+
 /* Ítems menú */
 mat-nav-list a {
   display: flex;

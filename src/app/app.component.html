@@ -43,6 +43,10 @@
   <!-- ──────────────────────────────── -->
   <mat-sidenav-content>
 
+    <button *ngIf="!sidenavOpen" type="button" class="sidenav-reopen-tab" title="Abrir menu" aria-label="Abrir menu" (click)="toggleSidenav()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
     <!-- Clip helper persistente -->
     <div class="clip-helper" tabindex="0" title="Ayuda" (click)="toggleClip()"></div>
 
