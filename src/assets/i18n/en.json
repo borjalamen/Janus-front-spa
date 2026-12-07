@@ -1152,7 +1152,8 @@
     "USER": "You:",
     "AI": "IAnusHub:",
     "ERROR_QUERY": "Error querying AI",
-    "CANCELLED": "Request cancelled."
+    "CANCELLED": "Request cancelled.",
+    "ELAPSED": "Time: {{time}}"
   },
   "SPINNER": {
     "LOADING": "Loading..."

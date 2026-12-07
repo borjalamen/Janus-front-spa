@@ -67,6 +67,10 @@
                 }}</strong></div>
             <div class="msg-text">{{ m.text }}</div>
             <button *ngIf="m.from==='ai'" type="button" class="clip-download-btn" (click)="downloadMessage(m.text)" title="Descargar respuesta">&#x2B07; Descargar</button>
+            <div class="msg-meta">
+              <span>{{ m.at | date:'dd/MM/yyyy HH:mm:ss' }}</span>
+              <span *ngIf="m.durationMs !== undefined">{{ 'CLIP.ELAPSED' | translate:{ time: formatElapsed(m.durationMs) } }}</span>
+            </div>
           </div>
           <div *ngIf="aiLoading" class="message ai ai-thinking">
             <div class="msg-from"><strong>{{ 'CLIP.AI' | translate }}</strong></div>

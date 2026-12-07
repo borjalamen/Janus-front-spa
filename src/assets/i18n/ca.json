@@ -1135,7 +1135,8 @@
     "USER": "Tu:",
     "AI": "IAnusHub:",
     "ERROR_QUERY": "Error consultant la IA",
-    "CANCELLED": "Petició cancel·lada."
+    "CANCELLED": "Petició cancel·lada.",
+    "ELAPSED": "Temps: {{time}}"
   },
   "SPINNER": {
     "LOADING": "Carregant..."

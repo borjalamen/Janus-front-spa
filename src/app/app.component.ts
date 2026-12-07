@@ -32,6 +32,7 @@ import { AvatarService } from './avatar.service';
 import { NotificationService, AppNotification } from './notification.service';
 
 type Rol = 'invitado' | 'consultor' | 'devops' | 'admin' | 'manager' | 'team';
+type AiMessage = { from: 'user' | 'ai' | 'action' | 'notice', text: string, at: Date, durationMs?: number };
 
 @Component({
   selector: 'app-root',
@@ -91,11 +92,12 @@ export class AppComponent implements OnDestroy, OnInit {
   public menuGroups = MENU_GROUPS;
   public expandedGroups: { [id: string]: boolean } = {};
 
-  aiMessages: { from: 'user' | 'ai' | 'action' | 'notice', text: string }[] = [];
+  aiMessages: AiMessage[] = [];
   userInput = '';
   aiLoading = false;
   private aiSubscription: Subscription | null = null;
   private aiRequestId: string | null = null;
+  private aiRequestStartedAt = 0;
   aiMuted = false;
   private greeted = false;
   attachedFile: { name: string, content: string } | null = null;
@@ -370,18 +372,20 @@ export class AppComponent implements OnDestroy, OnInit {
       this.attachedFile = null;
     }
 
-    this.aiMessages.push({ from: 'user', text: displayText });
+    this.addAiMessage({ from: 'user', text: displayText });
     this.userInput = '';
     this.aiLoading = true;
     setTimeout(() => this.scrollMessagesToBottom(), 10);
 
     const requestId = this.newAiRequestId();
     this.aiRequestId = requestId;
+    this.aiRequestStartedAt = performance.now();
     this.aiSubscription = this.ai.query(question, this.username, this.rol, requestId).subscribe({
       next: res => {
+        const durationMs = this.elapsedSinceRequest();
         this.endAiRequest();
         const answer = res?.answer ?? 'No hay respuesta';
-        this.aiMessages.push({ from: 'ai', text: answer });
+        this.addAiMessage({ from: 'ai', text: answer, durationMs });
         if (res?.actionResult) {
           const actionResult: string = res.actionResult;
           // Estimación: rellenar formulario (disponible para todos los roles)
@@ -391,13 +395,13 @@ export class AppComponent implements OnDestroy, OnInit {
               this.agentRefresh.fillEstimacion(fillData);
               const tasksCount = fillData.tasks?.length ?? 0;
               const weeksCount = fillData.weeks?.length ?? 0;
-              this.aiMessages.push({ from: 'action', text: `✅ Estimación generada: **${fillData.estimationName || 'sin nombre'}** con ${tasksCount} tarea${tasksCount !== 1 ? 's' : ''} y ${weeksCount} semana${weeksCount !== 1 ? 's' : ''}. Cerrando chat para que puedas editarla.` });
+              this.addAiMessage({ from: 'action', text: `✅ Estimación generada: **${fillData.estimationName || 'sin nombre'}** con ${tasksCount} tarea${tasksCount !== 1 ? 's' : ''} y ${weeksCount} semana${weeksCount !== 1 ? 's' : ''}. Cerrando chat para que puedas editarla.` });
               setTimeout(() => { this.clipOpen = false; }, 1800);
             } catch (_) {
-              this.aiMessages.push({ from: 'action', text: '⚠️ Error aplicando la estimación generada.' });
+              this.addAiMessage({ from: 'action', text: '⚠️ Error aplicando la estimación generada.' });
             }
           } else {
-            this.aiMessages.push({ from: 'action', text: actionResult });
+            this.addAiMessage({ from: 'action', text: actionResult });
             // Determinar qué entidad fue modificada para refrescar solo el componente activo
             let entity: import('./agent-refresh.service').AgentEntity = 'all';
             if (/herramienta/i.test(actionResult))           entity = 'herramienta';
@@ -412,9 +416,10 @@ export class AppComponent implements OnDestroy, OnInit {
         this.speak(answer);
       },
       error: err => {
+        const durationMs = this.elapsedSinceRequest();
         this.endAiRequest();
         const msg = this.translate.instant('CLIP.ERROR_QUERY');
-        this.aiMessages.push({ from: 'ai', text: msg });
+        this.addAiMessage({ from: 'ai', text: msg, durationMs });
         console.error(err);
       }
     });
@@ -424,9 +429,10 @@ export class AppComponent implements OnDestroy, OnInit {
   cancelAiRequest() {
     const requestId = this.aiRequestId;
     if (!requestId) return;
+    const durationMs = this.elapsedSinceRequest();
     this.aiSubscription?.unsubscribe();
     this.endAiRequest();
-    this.aiMessages.push({ from: 'notice', text: this.translate.instant('CLIP.CANCELLED') });
+    this.addAiMessage({ from: 'notice', text: this.translate.instant('CLIP.CANCELLED'), durationMs });
     setTimeout(() => this.scrollMessagesToBottom(), 10);
     this.ai.cancel(requestId).subscribe({ error: err => console.error(err) });
   }
@@ -442,6 +448,23 @@ export class AppComponent implements OnDestroy, OnInit {
     return typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
       : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  }
+
+  private addAiMessage(message: Omit<AiMessage, 'at'>) {
+    this.aiMessages.push({ ...message, at: new Date() });
+  }
+
+  private elapsedSinceRequest(): number {
+    return Math.round(performance.now() - this.aiRequestStartedAt);
+  }
+
+  formatElapsed(ms: number): string {
+    if (ms < 1000) return `${ms} ms`;
+    if (ms < 60000) {
+      const seconds = (ms / 1000).toLocaleString(this.translate.currentLang || 'es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      return `${seconds} s`;
+    }
+    return `${Math.floor(ms / 60000)} min ${Math.floor((ms % 60000) / 1000)} s`;
   }
 
   onEnter(ev: Event) {
@@ -507,7 +530,7 @@ export class AppComponent implements OnDestroy, OnInit {
   private showGreeting() {
     if (this.greeted) return;
     const hello = this.translate.instant('CLIP.HELLO');
-    this.aiMessages.push({ from: 'ai', text: hello });
+    this.addAiMessage({ from: 'ai', text: hello });
     this.greeted = true;
     setTimeout(() => this.scrollMessagesToBottom(), 20);
   }
