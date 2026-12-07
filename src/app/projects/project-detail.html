@@ -1579,7 +1579,7 @@ spring.datasource.password=..."></textarea>
                                   class="day-dot" [class.active]="d.dias.includes(day)">{{ day }}</span>
                           </div>
                         </div>
-                        <p *ngIf="d.notas" class="daily-view-notes">{{ d.notas }}</p>
+                        <p *ngIf="d.notas" class="daily-view-notes multiline-text">{{ d.notas }}</p>
                       </div>
                       <span *ngIf="!proyecto.dailies?.length" class="mind-empty">—</span>
                     </div>
@@ -2480,14 +2480,14 @@ spring.datasource.password=..."></textarea>
                 <ng-container *ngIf="conn.type === 'OTHER'">
                   <mat-icon class="conn-system-icon">extension</mat-icon>
                   <strong>{{ conn.otherCode ? '[' + conn.otherCode + '] ' : '' }}{{ conn.otherName || '—' }}</strong>
-                  <span *ngIf="conn.otherNotes" class="conn-view-other-notes"> — {{ conn.otherNotes }}</span>
+                  <span *ngIf="conn.otherNotes" class="conn-view-other-notes multiline-text"> — {{ conn.otherNotes }}</span>
                 </ng-container>
               </div>
 
               <!-- Notas -->
               <div *ngIf="conn.notes" class="conn-view-notes">
                 <mat-icon class="conn-notes-icon">notes</mat-icon>
-                <span>{{ conn.notes }}</span>
+                <span class="multiline-text">{{ conn.notes }}</span>
               </div>
 
             </div>
@@ -2563,7 +2563,7 @@ spring.datasource.password=..."></textarea>
 
                     <div
                       *ngIf="!editing && doc.descripcion && doc.descripcion.trim()"
-                      class="doc-description-text">
+                      class="doc-description-text multiline-text">
                       {{ doc.descripcion }}
                     </div>
 

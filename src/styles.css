@@ -282,3 +282,9 @@ input[type="number"] {
   -webkit-appearance: auto;
   -moz-appearance: auto;
 }
+
+/* Saltos de línea del texto del usuario; "anywhere" evita desbordes en contenedores flex */
+.multiline-text {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}

@@ -196,7 +196,7 @@
             </span>
           </div>
 
-          <div class="desc" *ngIf="editingId !== t.id && t.description">
+          <div class="desc multiline-text" *ngIf="editingId !== t.id && t.description">
             {{ t.description }}
           </div>
 
@@ -353,7 +353,7 @@
               </ng-container>
             </span>
           </div>
-          <div class="desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="desc multiline-text" *ngIf="t.description">{{ t.description }}</div>
           <div class="card-actions">
             <button class="comments-btn" (click)="toggleComments(t.id)" [title]="'SCRUM.COMMENTS_TITLE' | translate">
               💬
@@ -418,7 +418,7 @@
               </ng-container>
             </span>
           </div>
-          <div class="desc" *ngIf="t.description">{{ t.description }}</div>
+          <div class="desc multiline-text" *ngIf="t.description">{{ t.description }}</div>
           <div class="card-actions">
             <button class="comments-btn" (click)="toggleComments(t.id)" [title]="'SCRUM.COMMENTS_TITLE' | translate">
               💬

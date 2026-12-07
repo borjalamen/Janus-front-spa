@@ -18,7 +18,7 @@
           [class.selected]="selectedTool?.id===t.id">
         <div class="tool-main">
           <div class="tool-title"><strong>{{ t.name }}</strong></div>
-          <div class="tool-desc">{{ t.description }}</div>
+          <div class="tool-desc multiline-text">{{ t.description }}</div>
           <div class="tool-tags">{{ (t.tags||[]).join(', ') }}</div>
         </div>
         <div class="actions">
@@ -38,8 +38,8 @@
 
   <div class="tool-detail" *ngIf="selectedTool">
     <h3>{{ selectedTool.name }}</h3>
-    <div><strong>Descripción:</strong> {{ selectedTool.description }}</div>
-    <div><strong>Funcionalidad:</strong> {{ selectedTool.functionality }}</div>
+    <div class="multiline-text"><strong>Descripción:</strong> {{ selectedTool.description }}</div>
+        <div class="multiline-text"><strong>Funcionalidad:</strong> {{ selectedTool.functionality }}</div>
     <div><strong>Instalación:</strong>
       <pre class="install-steps">{{ selectedTool.installSteps }}</pre>
     </div>

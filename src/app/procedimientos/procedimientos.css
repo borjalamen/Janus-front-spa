@@ -30,6 +30,7 @@
 
 .procedures-tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 0 16px;
   border-bottom: 2px solid rgba(229, 57, 53, 0.4);
@@ -105,6 +106,8 @@
 
 .procedure-form-header {
   display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   justify-content: space-between;
   align-items: center;
 }
@@ -323,6 +326,8 @@
   font-size: 15px;
   font-weight: 700;
   color: #FFE082;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Pastilles */
@@ -374,8 +379,7 @@
   font-size: 13px;
   margin-bottom: 6px;
   line-height: 1.5;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 /* Resum steps: pastilla Responsable / steps */
@@ -392,6 +396,7 @@
   border-radius: 999px;
   background: rgba(21, 101, 192, 0.15);
   border: 1px solid rgba(21, 101, 192, 0.55);
+  max-width: 100%;
 }
 
 .procedure-steps-icon {
@@ -405,6 +410,8 @@
   display: flex;
   flex-direction: column;
   line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .procedure-steps-summary-text strong {
@@ -782,11 +789,15 @@
 .procedure-steps-detail-title {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
   gap: 4px;
+  overflow-wrap: anywhere;
 }
 
 .procedure-steps-detail-title-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -794,6 +805,8 @@
 .procedure-steps-detail-title-row h3 {
   margin: 0;
   color: #FFE082;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .procedure-detail-back-btn {
@@ -838,6 +851,12 @@
   gap: 8px;
 }
 
+.procedure-step-detail-title {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .procedure-step-detail-title strong {
   display: block;
   color: #FFE082;
@@ -859,10 +878,10 @@
 
 .procedure-step-detail-text {
   flex: 1;
+  min-width: 0;
   font-size: 13px;
   color: #CFD8DC;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .procedure-step-detail-image {
@@ -1008,7 +1027,9 @@
   border: 1px solid #c9a94a;
   font-size: 12px;
   color: #f5f5f5;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .procedure-steps-detail-container .procedure-tags {
@@ -1162,7 +1183,9 @@
   color: #FBC02D;
   font-size: 12px;
   font-weight: 500;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .procedure-autor-pill mat-icon {

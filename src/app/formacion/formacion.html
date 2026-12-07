@@ -156,7 +156,7 @@
                   <div class="item-number">{{ i + 1 }}</div>
                   <div class="item-content" style="flex:1">
                     <strong>{{ it.name }}</strong>
-                    <div class="item-desc" *ngIf="it.description">{{ it.description }}</div>
+                    <div class="item-desc multiline-text" *ngIf="it.description">{{ it.description }}</div>
                     <div class="item-tags" *ngIf="it.tags?.length">
                       <span class="tag" *ngFor="let tag of it.tags">{{ tag }}</span>
                     </div>
@@ -487,7 +487,7 @@
           (click)="selectCourse(c)"
         >
           <strong>{{ c.name }}</strong>
-          <div class="meta">{{ c.description }}</div>
+          <div class="meta multiline-text">{{ c.description }}</div>
           <div class="item-tags" *ngIf="c.tags?.length">
             <span class="tag" *ngFor="let tag of c.tags">{{ tag }}</span>
           </div>

@@ -344,7 +344,7 @@
             <span *ngIf="peticion.email">📧 {{ peticion.email }}</span>
             <span>📅 {{ peticion.fecha }}</span>
           </div>
-          <p class="request-note">{{ peticion.comentario }}</p>
+          <p class="request-note multiline-text">{{ peticion.comentario }}</p>
           <div class="request-actions">
             <div
               *ngIf="peticion.estado === 'PENDIENTE'"
@@ -546,7 +546,7 @@
             <span *ngIf="tarea.deadline">⏰ Límite: {{ tarea.deadline }}</span>
           </div>
 
-          <p class="request-note">{{ tarea.comentario }}</p>
+          <p class="request-note multiline-text">{{ tarea.comentario }}</p>
 
           <div class="request-attachments" *ngIf="tarea.attachments?.length">
             <a

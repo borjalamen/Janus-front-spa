@@ -1615,10 +1615,10 @@ p {
 
 .bitacora-step-detail-text {
   flex: 1;
+  min-width: 0;
   font-size: 13px;
   color: #CFD8DC;
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   order: 1;
 }
 

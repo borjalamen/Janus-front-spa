@@ -270,7 +270,7 @@
                 </strong>
                 <span class="bitacora-fecha">{{ e.fecha }}</span>
               </div>
-              <div class="bitacora-error">{{ e.error }}</div>
+              <div class="bitacora-error multiline-text">{{ e.error }}</div>
 
               <div
                 class="bitacora-tags"
@@ -511,7 +511,7 @@
                 </span>
               </ng-container>
             </div>
-            <p class="bitacora-steps-detail-sub">
+            <p class="bitacora-steps-detail-sub multiline-text">
               {{ bitacoraDetall.error }}
             </p>
           </div>
@@ -599,7 +599,7 @@
                     </div>
 
                     <!-- Descripción -->
-                    <div class="bitacora-step-detail-text" *ngIf="s.descripcion">
+                    <div class="bitacora-step-detail-text multiline-text" *ngIf="s.descripcion">
                       {{ s.descripcion }}
                     </div>
                   </div>
