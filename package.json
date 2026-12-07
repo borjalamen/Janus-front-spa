@@ -1,6 +1,7 @@
 {
   "name": "angular-starter",
   "private": true,
+  "version": "1.0.1",
   "scripts": {
     "ng": "ng",
     "start": "ng serve --configuration=loc --proxy-config proxy.conf.json",
