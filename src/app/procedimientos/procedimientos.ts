@@ -4,13 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDialog } from '@angular/material/dialog';
 import { openImageLightbox } from '../image-lightbox/image-lightbox';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { Subscription } from 'rxjs';
 import { BuscadorComponent } from '../buscador/buscador';
 import { ProceduresService, Procedure, ProcedureStep } from '../procedure.service';
 import { AuthService } from '../auth.service';
 import { LocalStorageService } from '../local-storage.service';
 import { AgentRefreshService } from '../agent-refresh.service';
+import { buildProcedurePdf } from './procedure-pdf';
 
 @Component({
   selector: 'app-procedimientos',
@@ -70,7 +71,8 @@ export class ProcedimientosComponent implements OnInit, OnDestroy {
     private authService: AuthService,
     private storage: LocalStorageService,
     private agentRefresh: AgentRefreshService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private translate: TranslateService
   ) {}
 
   ngOnInit(): void {
@@ -284,6 +286,25 @@ export class ProcedimientosComponent implements OnInit, OnDestroy {
 
   openImagePopup(url: string): void {
     openImageLightbox(this.dialog, { src: url, alt: 'Imatge step gran', closeTitle: 'Tancar' });
+  }
+
+  async exportarPdf(proc: Procedure): Promise<void> {
+    try {
+      const blob = await buildProcedurePdf(proc, {
+        t: (key, params) => this.translate.instant(key, params),
+        locale: this.translate.currentLang || 'es',
+        formatEnvironment: entorno => this.getNombreEntorno(entorno)
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (proc.titulo ?? '').trim().replace(/[^a-z0-9\-_.]/gi, '_') + '.pdf';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (err) {
+      console.error('Error generando el PDF del procedimiento', err);
+      this.showToast(this.translate.instant('PROCEDURES_PDF.ERROR'), false);
+    }
   }
 
   // ===== CARRUSEL / VISTA DETALL =====

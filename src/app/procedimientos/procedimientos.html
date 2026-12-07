@@ -286,6 +286,13 @@
 
             <div class="procedure-actions">
               <button
+                class="procedure-action-btn procedure-pdf-btn"
+                (click)="$event.stopPropagation(); exportarPdf(p)"
+                [title]="'PROCEDURES_PDF.EXPORT' | translate"
+                [attr.aria-label]="'PROCEDURES_PDF.EXPORT' | translate">
+                <img src="assets/images/ExportarPdf.png" class="btn-custom-img" alt="" />
+              </button>
+              <button
                 class="procedure-action-btn procedure-edit-btn"
                 (click)="$event.stopPropagation(); obrirPopupEditar(p)"
                 title="Editar">
@@ -373,6 +380,14 @@
               {{ procDetall.descripcion }}
             </p>
           </div>
+
+          <button
+            class="procedure-detail-pdf-btn"
+            (click)="exportarPdf(procDetall)"
+            [title]="'PROCEDURES_PDF.EXPORT' | translate"
+            [attr.aria-label]="'PROCEDURES_PDF.EXPORT' | translate">
+            <img src="assets/images/ExportarPdf.png" class="btn-custom-img" alt="" />
+          </button>
         </div>
 
         <!-- Carrusel de steps -->

@@ -450,6 +450,12 @@
   transform: translateY(-1px);
 }
 
+.procedure-pdf-btn {
+  display: flex;
+  align-items: center;
+  padding: 5px 8px;
+}
+
 .procedure-view-btn:hover {
   color: #81C784;
 }
@@ -807,6 +813,22 @@
   color: #FFE082;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.procedure-detail-pdf-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 4px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.procedure-detail-pdf-btn:hover {
+  background: rgba(255,255,255,0.05);
+  transform: translateY(-1px);
 }
 
 .procedure-detail-back-btn {

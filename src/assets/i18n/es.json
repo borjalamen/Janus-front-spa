@@ -854,6 +854,18 @@
     "EDIT": "Editar",
     "DELETE": "Eliminar"
   },
+  "PROCEDURES_PDF": {
+    "EXPORT": "Exportar a PDF",
+    "ERROR": "No se ha podido generar el PDF del procedimiento",
+    "UNTITLED": "(Sin título)",
+    "CREATED": "Creado",
+    "AUTHOR": "Autor",
+    "METHOD": "Método",
+    "STEP": "Step",
+    "IMAGE_UNAVAILABLE": "[Imagen no disponible]",
+    "FOOTER": "Procedimiento generado por el equipo de Janus a fecha: {{date}}",
+    "PAGE": "Página {{page}} de {{total}}"
+  },
   "PLANNING_SECTION": {
     "TITLE": "Planificación",
     "DESCRIPTION": "Planificación anual, responsables y estado de los planes.",
